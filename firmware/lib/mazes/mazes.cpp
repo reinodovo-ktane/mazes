@@ -2,7 +2,7 @@
 
 #include <vector>
 
-std::mt19937 rng;
+thread_local std::mt19937 rng;
 
 long random(long a, long b) { return rng() % (b - a + 1) + a; }
 
