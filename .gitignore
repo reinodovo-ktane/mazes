@@ -1,1 +1,7 @@
+*/.vscode
+*.stl
+.venv/
+
 .DS_Store
+
+dist/

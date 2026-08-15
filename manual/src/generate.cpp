@@ -84,7 +84,7 @@ manual::json generate_json_for_code(uint16_t code) {
   manual::json data = manual::init(MODULE_NAME, MODULE_NAME,
                                    "This seems to be some kind of maze, probably stolen off of "
                                    "a restaurant placemat.",
-                                   APP_VERSION);
+                                   MANUAL_VERSION);
   std::vector<Maze> mazes = generate_mazes(code);
 
   ostringstream oss;

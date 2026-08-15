@@ -5,7 +5,7 @@
 #include <utils/button.h>
 
 const int RED_PIN = 23, GREEN_PIN = 22;
-PuzzleModule module(StatusLight(RED_PIN, GREEN_PIN));
+PuzzleModule module(StatusLight(RED_PIN, GREEN_PIN, StatusLightType::CommonCathode));
 
 std::vector<Maze> mazes;
 Maze maze;

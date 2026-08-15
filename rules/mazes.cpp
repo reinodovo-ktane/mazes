@@ -2,7 +2,11 @@
 
 #include <vector>
 
+#ifdef ARDUINO
+std::mt19937 rng;
+#else
 thread_local std::mt19937 rng;
+#endif
 
 long random(long a, long b) { return rng() % (b - a + 1) + a; }
 

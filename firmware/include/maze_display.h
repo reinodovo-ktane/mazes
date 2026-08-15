@@ -44,18 +44,20 @@ void send(uint16_t data) {
 void set(int col, int row, int color) {
   int row_group = (row * 2) + (col / 3);
   int row_group_serial = ROW_GROUPS_SERIAL[row_group];
-  send(row_group_serial);
+  // Row line is the common cathode, so it must sink (LOW) when selected; ROW_GROUPS_SERIAL marks the
+  // selected group with a 1, so invert it.
+  send(~row_group_serial);
   int channel = col % 3;
-  digitalWrite(RED_PINS[channel], color == RED ? LOW : HIGH);
-  digitalWrite(GREEN_PINS[channel], color == GREEN ? LOW : HIGH);
-  digitalWrite(BLUE_PINS[channel], color == BLUE ? LOW : HIGH);
+  digitalWrite(RED_PINS[channel], color == RED ? HIGH : LOW);
+  digitalWrite(GREEN_PINS[channel], color == GREEN ? HIGH : LOW);
+  digitalWrite(BLUE_PINS[channel], color == BLUE ? HIGH : LOW);
 }
 
 void off() {
   for (int i = 0; i < CHANNELS; i++) {
-    digitalWrite(RED_PINS[i], HIGH);
-    digitalWrite(GREEN_PINS[i], HIGH);
-    digitalWrite(BLUE_PINS[i], HIGH);
+    digitalWrite(RED_PINS[i], LOW);
+    digitalWrite(GREEN_PINS[i], LOW);
+    digitalWrite(BLUE_PINS[i], LOW);
   }
 }
 
@@ -78,9 +80,9 @@ void setup() {
     pinMode(RED_PINS[i], OUTPUT);
     pinMode(GREEN_PINS[i], OUTPUT);
     pinMode(BLUE_PINS[i], OUTPUT);
-    digitalWrite(RED_PINS[i], HIGH);
-    digitalWrite(GREEN_PINS[i], HIGH);
-    digitalWrite(BLUE_PINS[i], HIGH);
+    digitalWrite(RED_PINS[i], LOW);
+    digitalWrite(GREEN_PINS[i], LOW);
+    digitalWrite(BLUE_PINS[i], LOW);
   }
   clear();
 }
