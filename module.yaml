@@ -2,7 +2,9 @@ name: Mazes
 repo: reinodovo-bomb/mazes
 versions:
   firmware: 0.2.1
-  manual: 0.0.0
+  manual: 0.1.0
+  hardware: 0.0.0
+  models: 0.0.0
 durations:
   easy: 100
   hard: 40
